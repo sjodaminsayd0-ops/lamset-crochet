@@ -60,6 +60,9 @@ th{background:var(--soft)}
 .cta.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
 footer.site{background:var(--panel);border-top:1px solid var(--line);padding:1.6rem 0;color:var(--muted);font-size:.95rem}
 footer.site a{color:var(--accent)}
+footer.site p.social{display:flex;flex-wrap:wrap;gap:.4rem;margin:.2rem 0 .8rem}
+footer.site p.social .cta{margin:0}
+footer.site p.contact{margin:.2rem 0}
 .crumbs{font-size:.9rem;color:var(--muted);margin-bottom:.4rem}
 .crumbs a{text-decoration:none}
 ul.plain{padding-inline-start:1.2rem}
