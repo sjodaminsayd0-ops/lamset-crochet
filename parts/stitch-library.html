@@ -1,0 +1,52 @@
+<p class="crumbs"><a href="index.html">الرئيسية</a> ← غرز الكروشيه</p>
+<h1>مكتبة غرز الكروشيه</h1>
+<p class="lede">كل غرزة هنا مشروحة بالعربي وبالاسم الإنجليزي، من الأسهل للأصعب، بصور حقيقية وصور مصرية للخطوات. المكتبة بتكبر لوحدها: كل يوم بتتضاف غرزة جديدة من الطابور بعد ما تتأكد وتتراجع.</p>
+
+<form class="searchbox" role="search" onsubmit="return false">
+  <label for="stitch-search" class="visually-hidden" hidden>ابحثي عن غرزة</label>
+  <input id="stitch-search" type="search" placeholder="ابحثي باسم الغرزة بالعربي أو بالإنجليزي…" autocomplete="off">
+</form>
+
+<div id="no-results">
+  <p><strong>مفيش غرزة بالاسم ده في المكتبة.</strong> الموقع ثابت على GitHub Pages ومش بيقدر يجيب غرزة جديدة لوحده، لكن الطلب بيوصل لنا على واتساب وبندخلها الطابور وتنزل في التحديث اللي بعدها.</p>
+  <p><a class="cta" id="request-link" href="https://wa.me/201149222921?text=%D8%B9%D8%A7%D9%8A%D8%B2%D8%A9+%D8%A3%D8%B7%D9%84%D8%A8+%D8%BA%D8%B1%D8%B2%D8%A9+%D9%83%D8%B1%D9%88%D8%B4%D9%8A%D9%87+%D9%85%D8%B4+%D9%85%D9%88%D8%AC%D9%88%D8%AF%D8%A9+%D9%81%D9%8A+%D8%A7%D9%84%D9%85%D9%88%D9%82%D8%B9%3A+" rel="noopener">اطلبي الغرزة على واتساب</a></p>
+</div>
+
+<!--STITCHES:START-->
+<!--STITCHES:END-->
+
+<div class="note">
+  <p><strong>ملاحظة عن الأسماء:</strong> الأسماء هنا على النظام الأمريكي (sc، hdc، dc، tr)، وده الأشهر في الباترونات العربية. في النظام البريطاني نفس الغرزة ساعات بيكون اسمها مختلف، فاقري مفتاح الاختصارات في أول أي باترون.</p>
+</div>
+
+<script>
+(function () {
+  var box = document.getElementById('stitch-search');
+  var none = document.getElementById('no-results');
+  var req = document.getElementById('request-link');
+  var BASE = req.getAttribute('href');
+  if (!box) return;
+  function norm(s) {
+    return (s || '').toLowerCase()
+      .replace(/[\u064B-\u0652]/g, '')
+      .replace(/[أإآ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه').trim();
+  }
+  function run() {
+    var q = norm(box.value), shown = 0;
+    document.querySelectorAll('.stitch').forEach(function (el) {
+      var hit = !q || norm(el.getAttribute('data-search')).indexOf(q) > -1;
+      el.style.display = hit ? '' : 'none';
+      if (hit) shown++;
+    });
+    document.querySelectorAll('.stitch-list').forEach(function (list) {
+      var any = Array.prototype.some.call(list.children, function (c) { return c.style.display !== 'none'; });
+      list.style.display = any ? '' : 'none';
+      var h = list.previousElementSibling;
+      if (h && h.tagName === 'H2') h.style.display = any ? '' : 'none';
+    });
+    none.classList.toggle('on', shown === 0);
+    req.setAttribute('href', BASE + encodeURIComponent(box.value.trim()));
+  }
+  box.addEventListener('input', run);
+})();
+</script>

@@ -1,0 +1,135 @@
+{
+ "note": "الغرز المنشورة على الموقع، مرتبة من الأسهل للأصعب.",
+ "stitches": [
+  {
+   "id": "slip-knot",
+   "ar": "عقدة البداية",
+   "en": "slip knot",
+   "level": 1,
+   "uses": "أول حلقة في أي شغل كروشيه: من غيرها مفيش سنارة بتشتغل.",
+   "steps": [
+    "سيب حوالي ١٥ سم من طرف الخيط.",
+    "اعملي حلقة بشكل الحرف الإنجليزي «e»، وعدّي طرف الخيط من تحت الحلقة ومن جواها.",
+    "اسحبي الطرف برفق لحد ما تتكوّن عقدة صغيرة في نصها حلقة.",
+    "حطي السنارة في الحلقة، واسحبي الخيط القصير لحد ما العقدة تقرب من السنارة من غير ما تزعّقيها."
+   ],
+   "image": {
+    "file": "site/img/stitches/slipknot.jpg",
+    "credit": "Postmodest",
+    "licence": "CC0",
+    "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:Crochet_slip_knot.jpg"
+   },
+   "added": "2026-12-21"
+  },
+  {
+   "id": "chain",
+   "ar": "السلسلة",
+   "en": "chain (ch)",
+   "level": 1,
+   "uses": "بداية معظم الشغل، وسلاسل القلاب بين الصفوف، والفراغات في الشغل المفتوح.",
+   "steps": [
+    "ابدئي بعقدة البداية على السنارة.",
+    "لفّي الخيط على السنارة مرة من ورا لفوق.",
+    "اسحبي السنارة بالخيط خلال الحلقة اللي عليها.",
+    "كرّري: كل لفة وسحب بتعمل سلسلة واحدة. السلسلة اللي على السنارة مش بتتحسب غرزة."
+   ],
+   "image": {
+    "file": "img/04.jpg",
+    "credit": "Stilfehler",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Crochet_Chain_Stitch.jpg"
+   },
+   "added": "2026-12-21"
+  },
+  {
+   "id": "single-crochet",
+   "ar": "غرزة الحشو",
+   "en": "single crochet (sc)",
+   "level": 2,
+   "uses": "شغل مشدود ومتماسك: الحقائب، الممسحات، الأميجورومي، وقواعد معظم المشاريع.",
+   "steps": [
+    "اعملي سلسلة البداية، وزوّدي سلسلة واحدة للقلاب.",
+    "ادخلي السنارة في السلسلة التانية من السنارة (مش اللي على السنارة).",
+    "لفّي الخيط واسحبيه خلال السلسلة: بقى عندك حلقتين على السنارة.",
+    "لفّي الخيط تاني واسحبيه في الحلقتين مرة واحدة: أول غرزة حشو خلصت.",
+    "كرّري في كل سلسلة لحد آخر الصف. ١١ سلسلة بتعطي ١٠ غرز حشو."
+   ],
+   "image": {
+    "file": "site/img/stitches/sc-swatch.jpg",
+    "credit": "Kawan856",
+    "licence": "CC0",
+    "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:Single_crochet_swatch.jpg"
+   },
+   "added": "2026-12-21"
+  },
+  {
+   "id": "half-double",
+   "ar": "النصف عمود",
+   "en": "half double crochet (hdc)",
+   "level": 2,
+   "uses": "شغل أنعم وأسرع من الحشو: الشيلان، البطاطين، والهدوم.",
+   "steps": [
+    "في آخر الصف اعملي سلسلتين، وبعدها اقلبي الشغل.",
+    "لفّي الخيط على السنارة مرة قبل ما تدخلي.",
+    "ادخلي السنارة في الغرزة، ولفّي واسحبي: بقى عندك ٣ حلقات على السنارة.",
+    "لفّي الخيط واسحبيه في الثلاث حلقات مرة واحدة."
+   ],
+   "image": {
+    "file": "site/img/stitches/hdc.jpg",
+    "credit": "Stilfehler",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Crochet_Half_Double_Stitch.jpg"
+   },
+   "added": "2026-12-21"
+  },
+  {
+   "id": "double",
+   "ar": "العمود",
+   "en": "double crochet (dc)",
+   "level": 3,
+   "uses": "أطول غرزة أساسية، وبتستخدم في الشيلان والمربعات والبطاطين.",
+   "steps": [
+    "ابدئي الصف بثلاث سلاسل، وبعدها اقلبي الشغل.",
+    "لفّي الخيط على السنارة مرة.",
+    "ادخلي السنارة، ولفّي واسحبي: بقى عندك ٣ حلقات.",
+    "لفّي واسحبي في أول حلقتين: فاضل حلقتين على السنارة.",
+    "لفّي واسحبي في الحلقتين الباقيين: الغرزة خلصت."
+   ],
+   "image": {
+    "file": "site/img/stitches/dc.jpg",
+    "credit": "Stilfehler",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Crochet_Double_Stitch.jpg"
+   },
+   "added": "2026-12-21"
+  },
+  {
+   "id": "treble",
+   "ar": "العمود بلفتين",
+   "en": "treble crochet (tr)",
+   "level": 3,
+   "uses": "غرزة طويلة وواسعة، بتستخدم في الدانتيل والحواف والشغل المفتوح.",
+   "steps": [
+    "ابدئي الصف بأربع سلاسل، وبعدها اقلبي الشغل.",
+    "لفّي الخيط مرتين على السنارة.",
+    "ادخلي السنارة، ولفّي واسحبي: بقى عندك ٤ حلقات.",
+    "لفّي واسحبي في أول حلقتين (فاضل ٣).",
+    "لفّي واسحبي في أول حلقتين (فاضل ٢).",
+    "لفّي واسحبي في آخر حلقتين: الغرزة خلصت."
+   ],
+   "image": {
+    "file": "site/img/stitches/tr.jpg",
+    "credit": "Stilfehler",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Crochet_Treble.jpg"
+   },
+   "added": "2026-12-21"
+  }
+ ]
+}
