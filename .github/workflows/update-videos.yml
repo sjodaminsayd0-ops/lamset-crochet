@@ -1,0 +1,41 @@
+name: تحديث فيديوهات القناة
+
+on:
+  schedule:
+    # كل يوم الساعة 3:17 صباحًا بتوقيت UTC (5:17 صباحًا بتوقيت القاهرة)
+    - cron: '17 3 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-videos
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - name: سحب الكود
+        uses: actions/checkout@v4
+
+      - name: تجهيز بايثون
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: جلب أحدث الفيديوهات وبناء الصفحة
+        run: python3 scripts/update_videos.py
+
+      - name: حفظ التغييرات في المستودع
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "لا يوجد تغيير في الفيديوهات."
+          else
+            git commit -m "تحديث فيديوهات القناة تلقائيًا"
+            git push
+          fi
