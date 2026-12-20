@@ -1,0 +1,41 @@
+name: نشر غرز جديدة
+
+on:
+  schedule:
+    # كل يوم الساعة 4:40 صباحًا بتوقيت UTC (6:40 صباحًا بتوقيت القاهرة)
+    - cron: '40 4 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publish-stitches
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: سحب الكود
+        uses: actions/checkout@v4
+
+      - name: تجهيز بايثون
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: نشر الغرزة التالية من الطابور
+        run: python3 scripts/publish_stitches.py
+
+      - name: حفظ التغييرات في المستودع
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "لا يوجد تغيير."
+          else
+            git commit -m "نشر غرزة جديدة في مكتبة الغرز"
+            git push
+          fi
