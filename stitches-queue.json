@@ -2,27 +2,6 @@
  "note": "طابور الغرز الجاهزة للنشر: كل غرزة هنا شرحها مكتوب ومراجع، والنشر بيتم غرزة كل يوم.",
  "queue": [
   {
-   "id": "magic-ring",
-   "ar": "الحلقة السحرية",
-   "en": "magic ring",
-   "level": 2,
-   "uses": "بداية الشغل الدائري من غير فتحة في النص، وبتستخدم كتير في الأميجورومي.",
-   "steps": [
-    "لفّي الخيط حوالين صباعين، وعدّي السنارة تحت الخيط واسحبي حلقة.",
-    "اشتغلي الغرز المطلوبة جوه الحلقة.",
-    "اسحبي طرف الخيط برفق لحد ما الحلقة تتقفل.",
-    "اقفلي الصف بغرزة منزلقة، وادفني الطرف في الظهر."
-   ],
-   "image": {
-    "file": "img/stitches/magicring.jpg",
-    "credit": "Valki77",
-    "licence": "CC BY-SA 4.0",
-    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Szyde%C5%82kowe_magiczne_k%C3%B3%C5%82ko.jpg"
-   },
-   "added": null
-  },
-  {
    "id": "shell",
    "ar": "غرزة الصدفة",
    "en": "shell stitch",
