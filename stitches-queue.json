@@ -2,27 +2,6 @@
  "note": "طابور الغرز الجاهزة للنشر: كل غرزة هنا شرحها مكتوب ومراجع، والنشر بيتم غرزة كل يوم.",
  "queue": [
   {
-   "id": "shell",
-   "ar": "غرزة الصدفة",
-   "en": "shell stitch",
-   "level": 4,
-   "uses": "حواف متموجة وشالات وشنط. الغرزة دي بتتعمل فوق بعضها في صفوف.",
-   "steps": [
-    "في الغرزة اللي عايزة تبدئي منها، اشتغلي ٥ أعمدة في نفس الغرزة.",
-    "سيبي غرزتين من غير شغل، واشتغلي غرزة حشو في الغرزة اللي بعدهم.",
-    "سيبي غرزتين تانيين، واشتغلي ٥ أعمدة في الغرزة اللي بعدهم.",
-    "كرّري بالتبادل لحد آخر الصف."
-   ],
-   "image": {
-    "file": "img/stitches/shell.jpg",
-    "credit": "Durova",
-    "licence": "CC BY-SA 3.0",
-    "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Coral_crochet_pouch.jpg"
-   },
-   "added": null
-  },
-  {
    "id": "blo",
    "ar": "الحشو في الحلقة الخلفية",
    "en": "back loop only (BLO)",
