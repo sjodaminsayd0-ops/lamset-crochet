@@ -2,26 +2,6 @@
  "note": "طابور الغرز الجاهزة للنشر: كل غرزة هنا شرحها مكتوب ومراجع، والنشر بيتم غرزة كل يوم.",
  "queue": [
   {
-   "id": "esc",
-   "ar": "الحشو الممدود",
-   "en": "extended single crochet (esc)",
-   "level": 2,
-   "uses": "غرزة بين الحشو والنصف عمود: ارتفاع أكتر شوية من الحشو مع نفس التماسك، ومفيدة في المفارش والحقائب.",
-   "steps": [
-    "دخّلي السنارة في الغرزة، لفّي الخيط واسحبي: بقى عندك حلقتين على السنارة.",
-    "لفّي الخيط واسحبي في أول حلقة بس (مش في الاتنين).",
-    "لفّي الخيط تاني واسحبي في الحلقتين الباقيين.",
-    "النتيجة غرزة أطول من الحشو بشوية، وبأقصر من النصف عمود."
-   ],
-   "image": {
-    "file": "img/stitches/esc.jpg",
-    "credit": "Stilfehler",
-    "licence": "CC BY-SA 4.0",
-    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Crochet_Extended_Single_Stitch_(Rounds).jpg"
-   }
-  },
-  {
    "id": "moss",
    "ar": "غرزة الطحلب",
    "en": "moss stitch (linen stitch)",
