@@ -237,6 +237,28 @@
    "added": "2026-12-21"
   },
   {
+   "id": "v-stitch",
+   "ar": "غرزة V",
+   "en": "V-stitch",
+   "level": 3,
+   "uses": "شغل مفتوح وخفيف: شيلان، بطاطين بيبي، ومفارش.",
+   "steps": [
+    "ابدئي بسلسلة البداية.",
+    "في أول غرزة اعملي: حشو، سلسلتين، حشو — كلهم في نفس الغرزة. ده أول V.",
+    "اسيبي غرزة من تحت، وفي اللي بعدها اعملي V تاني بنفس الشكل (حشو، سلسلتين، حشو).",
+    "كمّلي لنهاية الصف: V في كل غرزة تانية.",
+    "في الصفوف اللي بعدها اشتغلي V في كل فراغ من فراغات السلسلتين اللي تحت، عشان الفتحات تفضل مظبوطة فوق بعضها."
+   ],
+   "image": {
+    "file": "img/stitches/vstitch.jpg",
+    "credit": "Stilfehler",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Crochet_Single_V_Stitch.jpg"
+   },
+   "added": "2026-12-26"
+  },
+  {
    "id": "shell",
    "ar": "غرزة الصدفة",
    "en": "shell stitch",
