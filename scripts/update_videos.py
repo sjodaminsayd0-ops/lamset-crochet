@@ -28,6 +28,11 @@ NS = {'a': 'http://www.w3.org/2005/Atom',
       'media': 'http://search.yahoo.com/mrss/'}
 
 
+def annotate(level, message):
+    """سطر بيظهر في ملخص تشغيل الوركفلو (Annotations) مش بس في اللوج، عشان الوقفة متبقاش صامتة."""
+    print('::%s::%s' % (level, message))
+
+
 def fetch():
     last = None
     for attempt in range(1, ATTEMPTS + 1):
@@ -78,17 +83,24 @@ def main():
     try:
         data = parse(fetch())
     except Exception as exc:
-        print('الخلاصة مش متاحة دلوقتي (%s). سايب videos.json زي ما هو (%d فيديو) وبكمل من غير تغيير.'
-              % (exc, len(old_videos)), file=sys.stderr)
+        msg = ('الخلاصة مش متاحة دلوقتي (%s). سايب videos.json زي ما هو (%d فيديو) - '
+               'قائمة الفيديوهات على الموقع ممكن تكون قديمة لحد ما الجلب ينجح.' % (exc, len(old_videos)))
+        print(msg, file=sys.stderr)
+        annotate('warning', msg)
         return 0
 
     if not data['videos']:
-        print('الخلاصة رجعت من غير أي فيديو، مش هكتب حاجة، وسايب الملف زي ما هو.', file=sys.stderr)
+        msg = ('الخلاصة رجعت من غير أي فيديو، مش هكتب حاجة، وسايب الملف زي ما هو (%d فيديو) - '
+               'قائمة الفيديوهات على الموقع ممكن تكون قديمة.' % len(old_videos))
+        print(msg, file=sys.stderr)
+        annotate('warning', msg)
         return 0
 
     if len(data['videos']) < len(old_videos):
-        print('الخلاصة رجعت بـ%d فيديو بس بدل %d، غالبًا رد ناقص، فمش هكتب حاجة وسايب الملف زي ما هو.'
-              % (len(data['videos']), len(old_videos)), file=sys.stderr)
+        msg = ('الخلاصة رجعت بـ%d فيديو بس بدل %d، غالبًا رد ناقص، فمش هكتب حاجة وسايب الملف زي ما هو - '
+               'قائمة الفيديوهات على الموقع ممكن تكون قديمة.' % (len(data['videos']), len(old_videos)))
+        print(msg, file=sys.stderr)
+        annotate('warning', msg)
         return 0
 
     if data != old:
