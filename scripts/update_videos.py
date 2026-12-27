@@ -1,23 +1,46 @@
 #!/usr/bin/env python3
 """يجلب أحدث فيديوهات قناة لمسة كروشيه من خلاصة RSS ويكتب videos.json ثم يعيد بناء الصفحات.
 
-يعمل من غير أي مكتبة خارجية. لو الجلب فشل، الملفات ما بتتغيرش والبرنامج بيرجع بكود خطأ.
+بيحاول الجلب ٣ مرات بفاصل قصير قبل ما يستسلم، لأن يوتيوب بيرجّع 503 أحيانًا لسيرفرات GitHub.
+لو الخلاصة مش متاحة بعد كل المحاولات، بيسيب videos.json زي ما هو وبيخرج بنجاح مع سطر واضح
+في اللوج، عشان الوركفلو ميفضلش يفشل كل يوم بسبب مشكلة من عند يوتيوب.
+ومفيش كتابة لقائمة فاضية أو ناقصة في أي حالة.
 """
-import json, pathlib, subprocess, sys, urllib.request
+import json
+import pathlib
+import subprocess
+import sys
+import time
+import urllib.request
 import xml.etree.ElementTree as ET
 
 FEED = 'https://www.youtube.com/feeds/videos.xml?channel_id=UCnpnabjma5wpNnXUlW4blkg'
 CHANNEL_URL = 'https://www.youtube.com/@lamset.crochet'
-UA = {'User-Agent': 'LamsetCrochetSite/1.0 (+https://github.com/sjodaminsayd0-ops/lamset-crochet)'}
+HEADERS = {
+    'User-Agent': 'LamsetCrochetSite/1.0 (+https://github.com/sjodaminsayd0-ops/lamset-crochet)',
+    'Accept': 'application/atom+xml, application/xml;q=0.9, text/xml;q=0.8, */*;q=0.7',
+    'Accept-Language': 'ar,en;q=0.8',
+}
+ATTEMPTS = 3
+BACKOFF = [5, 20]
 NS = {'a': 'http://www.w3.org/2005/Atom',
       'yt': 'http://www.youtube.com/xml/schemas/2015',
       'media': 'http://search.yahoo.com/mrss/'}
 
 
 def fetch():
-    req = urllib.request.Request(FEED, headers=UA)
-    with urllib.request.urlopen(req, timeout=45) as r:
-        return r.read()
+    last = None
+    for attempt in range(1, ATTEMPTS + 1):
+        req = urllib.request.Request(FEED, headers=HEADERS)
+        try:
+            with urllib.request.urlopen(req, timeout=45) as r:
+                return r.read()
+        except Exception as exc:
+            last = exc
+            print('محاولة %d من %d فشلت: %s' % (attempt, ATTEMPTS, exc), file=sys.stderr)
+            if attempt < ATTEMPTS:
+                time.sleep(BACKOFF[min(attempt - 1, len(BACKOFF) - 1)])
+    raise last
 
 
 def parse(xml_bytes):
@@ -50,19 +73,29 @@ def main():
             old = json.loads(target.read_text(encoding='utf-8'))
         except Exception:
             old = None
+    old_videos = (old or {}).get('videos') or []
+
     try:
         data = parse(fetch())
-    except Exception as exc:  # شبكة، أو خلاصة غير متاحة، أو XML غير متوقع
-        print(f'تعذّر جلب الخلاصة: {exc}', file=sys.stderr)
-        return 1
+    except Exception as exc:
+        print('الخلاصة مش متاحة دلوقتي (%s). سايب videos.json زي ما هو (%d فيديو) وبكمل من غير تغيير.'
+              % (exc, len(old_videos)), file=sys.stderr)
+        return 0
+
     if not data['videos']:
-        print('الخلاصة رجعت من غير أي فيديو، مش هكتب حاجة.', file=sys.stderr)
-        return 1
+        print('الخلاصة رجعت من غير أي فيديو، مش هكتب حاجة، وسايب الملف زي ما هو.', file=sys.stderr)
+        return 0
+
+    if len(data['videos']) < len(old_videos):
+        print('الخلاصة رجعت بـ%d فيديو بس بدل %d، غالبًا رد ناقص، فمش هكتب حاجة وسايب الملف زي ما هو.'
+              % (len(data['videos']), len(old_videos)), file=sys.stderr)
+        return 0
+
     if data != old:
         target.write_text(json.dumps(data, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
-        print(f"تم تحديث videos.json بعدد {len(data['videos'])} فيديو، الأحدث: {data['videos'][0]['id']}")
+        print('تم تحديث videos.json بعدد %d فيديو، الأحدث: %s' % (len(data['videos']), data['videos'][0]['id']))
     else:
-        print(f"مفيش تغيير في الفيديوهات ({len(data['videos'])} فيديو).")
+        print('مفيش تغيير في الفيديوهات (%d فيديو).' % len(data['videos']))
     subprocess.run([sys.executable, 'build.py'], cwd=root, check=True)
     return 0
 
