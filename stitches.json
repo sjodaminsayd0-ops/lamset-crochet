@@ -346,6 +346,28 @@
     "source": "https://commons.wikimedia.org/wiki/File:Crochet_Back_Post_Double_Stitch.jpg"
    },
    "added": "2026-12-29"
+  },
+  {
+   "id": "trinity",
+   "ar": "غرزة الثالوث",
+   "en": "trinity stitch",
+   "level": 4,
+   "uses": "نسيج محبب ناعم، بيستخدم في البطاطين والشيلان والهدوم.",
+   "steps": [
+    "الصف الأول: حشو في أول غرزة.",
+    "في الغرزة اللي بعدها: دخّلي السنارة واسحبي حلقة، وكرري السحب في الغرزتين اللي بعدها (٣ سحبات = ٤ حلقات على السنارة).",
+    "لفّي الخيط واسحبيه في الأربع حلقات مرة واحدة، وبعدها سلسلة واحدة.",
+    "كرري: ٣ سحبات من ٣ غرز، وبعدهم تقفيل وسلسلة، لحد آخر الصف.",
+    "في الصفوف اللي بعدها اشتغلي المجموعة في الفراغ اللي بين المجموعات اللي تحت."
+   ],
+   "image": {
+    "file": "img/stitches/trinity.jpg",
+    "credit": "Stilfehler",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Crochet_Trinity_Stitch_(Rounds).jpg"
+   },
+   "added": "2026-12-30"
   }
  ]
 }
