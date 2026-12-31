@@ -368,6 +368,28 @@
     "source": "https://commons.wikimedia.org/wiki/File:Crochet_Trinity_Stitch_(Rounds).jpg"
    },
    "added": "2026-12-30"
+  },
+  {
+   "id": "waistcoat",
+   "ar": "غرزة الوايكوت",
+   "en": "waistcoat stitch (knit stitch)",
+   "level": 4,
+   "uses": "ملمس شبه التريكو: مشدود وسميك، بيستخدم في الأميجورومي والحقائب والكابات.",
+   "steps": [
+    "اشتغلي صف حشو عادي كأساس.",
+    "الصف اللي بعده: دخّلي السنارة في نص حرف V بتاع الغرزة اللي تحت — بين رجلي الغرزة، مش تحت الحلقتين زي العادي.",
+    "لفّي الخيط واسحبي، وبعدها لفّي واسحبي في الحلقتين: ده حشو عادي، بس مكان الدخول مختلف.",
+    "كرري في نص كل غرزة.",
+    "القماش بيطلع أضيق وأتقل من الحشو، فاستخدمي سنارة أكبر درجة أو درجتين عشان إيدك ماتتعبش."
+   ],
+   "image": {
+    "file": "img/stitches/waistcoat.jpg",
+    "credit": "Stilfehler",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Crochet_Waistcoat_Stitch_(Step_4).jpg"
+   },
+   "added": "2026-12-31"
   }
  ]
 }
