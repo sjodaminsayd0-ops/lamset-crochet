@@ -257,14 +257,20 @@ DOC_RE = re.compile(
     r"illustrated\s+london|dictionary|encyclopa?edia|"
     r"shop\s+and\s+studio|front\s+counter|craft\s+table|yarn\s+shop|wool\s+shop|yarn\s+store|"
     r"close-?ups?|grave\b|tomb|statue|plaque|graffiti|screenshot|icon\b|coin\b|"
-    r"cover\s+of\s+the\s+book|scan\s+of|drawing\s+of\s+a\s+hand", re.I)
+    r"cover\s+of\s+the\s+book|scan\s+of|drawing\s+of\s+a\s+hand|"
+    r"\b(woman|women|man|men|child|children|girl|boy|family|people|crowd|soldier|soldiers)\b|"
+    r"mosaic|church|cathedral|camii|mosque|mills?\b|factory|industries|war\b|"
+    r"table\s+of|relation\s+of|statistics|soldier|statuette|painting|fresco|icon\b|"
+    r"bobbin\s+winder|card\s+winder|winding\s+machine|loom\s+in\s+the", re.I)
 
 # كلمات لو ظهرت في العنوان بتغيّر نوع الحاجة (جراب مش سنارة، تعليمة مش منتج...)
 MODIFIER_RE = re.compile(
     r"\bcase\b|\bcover\b|\bholder\b|\bpouch\b|\broll\b|\bwallet\b|"
     r"decoration|decoración|facade|façade|street|building|garden|tree\b|fence|"
     r"how\s+to|tutorial|step[-\s]?by[-\s]?step|instructions|lesson|guide|video|"
-    r"\bwork\s+in\s+progress|\bwip\b|\bsample\b|\bswatch\b|\bdemo\b", re.I)
+    r"\bwork\s+in\s+progress|\bwip\b|\bsample\b|\bswatch\b|\bdemo\b|"
+    r"stitch\s*\(|stitch\s+(step|wrong|right|side)|bean\s+stitch|blanket\s+stitch|"
+    r"basket\s*weave\s+stitch|shell\s+stitch|granny\s+stitch", re.I)
 
 # الاستثناء الوحيد للمستندات: باترون مرسوم أو صفحة باترون من كتاب.
 PATTERN_IMG_RE = re.compile(
@@ -343,7 +349,12 @@ def classify(title):
     if PATTERN_IMG_RE.search(title):
         return ('patterns', 'باترون كروشيه برسم بياني',
                 'صفحة باترون كروشيه مرسومة بالرموز.')
+    if re.search(r'doll\s+(dress|clothes|outfit)', title, re.I):
+        return ('ready', 'هدوم عرايس كروشيه', 'هدوم معمولة بالكروشيه لعروسة.')
     if DOC_RE.search(title) or MODIFIER_RE.search(title):
+        return None
+    # عنوان طويل غالبًا صورة تاريخية أو مشهد مش منتج
+    if len(title.split()) > 8:
         return None
     low = title.lower()
     # نختار النوع اللي كلمته ظهرت الأول في العنوان (الحاجة الأساسية مش التفصيل)
