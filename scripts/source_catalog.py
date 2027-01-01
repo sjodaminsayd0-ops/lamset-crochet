@@ -317,8 +317,8 @@ def classify(text, title=''):
 _last = [0.0]
 
 
-def http_json(url, params=None, min_gap=0.6, tries=4):
-    """JSON من الشبكة، بـurllib وبعدين curl كخطة بديلة."""
+def http_json(url, params=None, min_gap=0.6, tries=3):
+    """JSON من الشبكة. أول محاولة بـurllib، وبعد كده curl (أسرع وأثبت ورا البروكسي)."""
     if params:
         url = url + '?' + urllib.parse.urlencode(params)
     wait = min_gap - (time.time() - _last[0])
@@ -326,27 +326,29 @@ def http_json(url, params=None, min_gap=0.6, tries=4):
         time.sleep(wait)
     _last[0] = time.time()
     for attempt in range(tries):
-        req = urllib.request.Request(url, headers={'User-Agent': UA})
-        try:
-            with urllib.request.urlopen(req, timeout=45) as r:
-                return json.loads(r.read().decode('utf-8'))
-        except urllib.error.HTTPError as e:
-            if e.code in (429, 503, 502):
-                time.sleep(6 * (attempt + 1))
-                continue
-        except Exception:
-            pass
+        if attempt == 0:
+            req = urllib.request.Request(url, headers={'User-Agent': UA})
+            try:
+                with urllib.request.urlopen(req, timeout=25) as r:
+                    return json.loads(r.read().decode('utf-8'))
+            except urllib.error.HTTPError as e:
+                if e.code in (429, 503, 502):
+                    print('429 backoff', flush=True)
+                    time.sleep(5 * (attempt + 1))
+            except Exception:
+                pass
         data = curl_json(url)
         if data is not None:
             return data
-        time.sleep(3)
+        time.sleep(3 * (attempt + 1))
+    print('fetch failed:', url[:90], flush=True)
     return {}
 
 
 def curl_json(url):
     try:
         import subprocess
-        out = subprocess.run(['curl', '-s', '-m', '45', '-A', UA, url],
+        out = subprocess.run(['curl', '-s', '-m', '25', '-A', UA, url],
                              capture_output=True, text=True).stdout
         return json.loads(out)
     except Exception:
@@ -625,6 +627,7 @@ def harvest(cats, per_cat_limit, budget, pool_path=None):
                 elif cat == 'patterns' and item['category'] == 'ready':
                     out.append(as_pattern_item(item))
             have = len({i['src_key'] for i in out if i['category'] == cat})
+            print('  %s: %s -> %d مرشح' % (cat, term, have), flush=True)
             if have >= per_cat_limit:
                 break
     return out
