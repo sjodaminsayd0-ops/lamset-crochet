@@ -92,7 +92,7 @@ RULES = [
     # ---------- أدوات ----------
     (r'(set of|sets of|assortment of|collection of)[^.]{0,30}hook|hook\s*set|crochet hooks?\s*(set|kit)', 'tools',
      'طقم سنارات كروشيه', 'طقم سنارات كروشيه بمقاسات مختلفة'),
-    (r'tunisian[^.]{0,20}hook|afghan\s*hook', 'tools',
+    (r'tunisian[^.]{0,20}hooks?|afghan\s*hooks?', 'tools',
      'سنارة كروشيه تونسية', 'سنارة كروشيه تونسية طويلة'),
     (r'ergonomic[^.]{0,25}hook', 'tools',
      'سنارة كروشيه بمقبض مريح', 'سنارة كروشيه بمقبض مريح للاستخدام الطويل'),
@@ -100,9 +100,9 @@ RULES = [
      'سنارة كروشيه معدنية', 'سنارة كروشيه معدنية'),
     (r'(bamboo|wood|wooden)[^.]{0,18}hook|hook[^.]{0,18}(bamboo|wood)', 'tools',
      'سنارة كروشيه خشبية', 'سنارة كروشيه خشبية'),
-    (r'crochet hook|crochet needle|häkelnadel|szyde[łl]ek|uncinett|ganchillo|aguja de ganchillo|haken\b|croche needle', 'tools',
+    (r'crochet hooks?|crochet needles?', 'tools',
      'سنارة كروشيه', 'سنارة كروشيه'),
-    (r'stitch marker|markers?\s*for\s*crochet|steekmarkeerder', 'tools',
+    (r'stitch markers?|markers? for crochet', 'tools',
      'علامات غرز', 'علامات غرز بلاستيك لتحديد بداية الصف'),
     (r'(tapestry|darning|yarn|blunt)\s*needle', 'tools',
      'إبرة خياطة أطراف', 'إبرة كبيرة لخياطة أطراف الشغل'),
@@ -122,13 +122,13 @@ RULES = [
      'مقياس مقاس السنارة', 'مقياس لمعرفة مقاس السنارة بالمليمتر'),
     (r'(yarn|project|notions)\s*(bag|pouch|case)|crochet hook case|hook roll', 'tools',
      'شنطة أدوات كروشيه', 'شنطة لتنظيم أدوات الكروشيه'),
-    (r'knitting needle|breinaald|stricknadel', 'tools',
+    (r'knitting needles?', 'tools',
      'إبرة تريكو', 'إبرة تريكو'),
     (r'knitting loom|loom\b', 'tools',
      'منوال تريكو', 'منوال لتريكو القطع بدون سنارة'),
-    (r'skein|ball of (yarn|wool)|yarn ball|wolle|garn\b|nøgle', 'tools',
+    (r'skeins?|balls? of (yarn|wool)|yarn balls?|hank of yarn', 'tools',
      'لفة خيط كروشيه', 'لفة خيط كروشيه'),
-    (r'crochet thread|merceri[sz]ed|perle cotton|häkelgarn|cotton thread', 'tools',
+    (r'crochet thread|merceri[sz]ed|perle cotton|cotton thread', 'tools',
      'خيط كروشيه رفيع', 'خيط كروشيه رفيع للأشغال الدقيقة'),
     (r'\byarn\b|\bwolle\b', 'tools',
      'خيط كروشيه', 'خيط كروشيه'),
@@ -136,53 +136,61 @@ RULES = [
      'دبابيس أمان', 'دبابيس أمان للشغل'),
     (r'crochet hook handle|hook grip', 'tools',
      'مقبض سنارة', 'مقبض بيتلبّس على السنارة'),
+    (r'yarn bowl', 'tools',
+     'سلطانية خيوط', 'سلطانية لتثبيت لفة الخيط'),
+    (r'blocking\s*(board|mat|pins)', 'tools',
+     'ألواح تثبيت المقاسات', 'ألواح تثبيت لتظبيط مقاس الشغل'),
+    (r'yarn\s*(skeins?|balls?|hank)', 'tools',
+     'لفة خيط كروشيه', 'لفة خيط كروشيه'),
+    (r'\bhanks?\b', 'tools',
+     'لفة خيط كروشيه', 'لفة خيط كروشيه'),
 
     # ---------- شغل جاهز ----------
     (r'granny\s*square[^.]{0,30}(blanket|afghan|throw|quilt)|(blanket|afghan|throw)[^.]{0,30}granny', 'ready',
      'بطانية كروشيه مربعات', 'بطانية كروشيه معمولة من مربعات جدتي'),
-    (r'blanket|afghan|throw|counterpane|häkeldecke|\bdecke\b|pled\b', 'ready',
+    (r'blanket|afghan|throw|counterpane', 'ready',
      'بطانية كروشيه', 'بطانية كروشيه معمولة بالسنارة'),
-    (r'doily|doilies|deckchen|centre?piece|centerpiece|napperon', 'ready',
+    (r'doil(y|ies)|centre?piece|centerpiece', 'ready',
      'مفارش كروشيه', 'مفارش كروشيه مفرّغة'),
-    (r'table\s*(cloth|runner)|nappe', 'ready',
+    (r'table\s*(cloth|runner)', 'ready',
      'غطاء ترابيزة كروشيه', 'غطاء ترابيزة كروشيه'),
-    (r'coaster|untersetzer', 'ready',
+    (r'coasters?', 'ready',
      'كوستر كروشيه', 'كوستر كروشيه للكوب'),
     (r'potholder|pot holder|oven mitt|dishcloth|washcloth|tea cosy|tea cozy|egg cosy', 'ready',
      'ممسكة مطبخ كروشيه', 'ممسكة مطبخ كروشيه'),
-    (r'amigurumi|stuffed (toy|animal)|plush|teddy|soft toy|spielzeug|crochet (toy|doll)', 'ready',
+    (r'amigurumi|stuffed (toy|animal)|plush|teddy|soft toy|crochet (toys?|dolls?)', 'ready',
      'لعبة كروشيه (أميجورومي)', 'لعبة كروشيه محشوة'),
-    (r'\bhat\b|\bbeanie\b|bonnet|\bcap\b|mütze|czapka|tam\b', 'ready',
+    (r'\bhats?\b|\bbeanie\b|bonnet|\bcap\b', 'ready',
      'طاقية كروشيه', 'طاقية كروشيه'),
-    (r'\bscarf\b|scarves|schal|szalik', 'ready',
+    (r'\bscarf\b|scarves', 'ready',
      'كوفية كروشيه', 'كوفية كروشيه'),
     (r'\bshawl\b|\bwrap\b|\bstole\b|poncho', 'ready',
      'شال كروشيه', 'شال كروشيه'),
-    (r'\bbag\b|purse|tote|handbag|clutch|\bpouch\b|market bag|tasche|torba', 'ready',
+    (r'\bbags?\b|purse|tote|handbag|clutch|\bpouch\b|market bag', 'ready',
      'شنطة كروشيه', 'شنطة كروشيه'),
-    (r'basket|\bkor(b|bje)\b|korb', 'ready',
+    (r'baskets?', 'ready',
      'سلة كروشيه', 'سلة كروشيه'),
-    (r'sweater|jumper|pullover|cardigan|vest\b|pulli|sweter', 'ready',
+    (r'sweaters?|jumper|pullover|cardigan|\bvest\b', 'ready',
      'بلوفر كروشيه', 'بلوفر كروشيه'),
     (r'\bdress\b|\bskirt\b|\btop\b|blouse', 'ready',
      'قطعة لبس كروشيه', 'قطعة لبس كروشيه'),
-    (r'bootie|bootee|baby shoe|schnuller|baby sock', 'ready',
+    (r'booties?|bootees?|baby shoes?|baby socks?', 'ready',
      'بيبي شوز كروشيه', 'بيبي شوز كروشيه'),
-    (r'mitten|glove|fingerless|faustling', 'ready',
+    (r'mittens?|gloves?|fingerless', 'ready',
      'جوانتي كروشيه', 'جوانتي كروشيه'),
     (r'\bsocks?\b|slipper|house shoe', 'ready',
      'شراب كروشيه', 'شراب كروشيه'),
-    (r'cushion|pillow|pillowcase|kissen|poduszka', 'ready',
+    (r'cushions?|pillows?|pillowcase', 'ready',
      'كيس مخدة كروشيه', 'كيس مخدة كروشيه'),
-    (r'\bflower\b|\brose\b|rosebud|blossom|blume', 'ready',
+    (r'\bflowers?\b|\brose\b|rosebud|blossom', 'ready',
      'وردة كروشيه', 'وردة كروشيه'),
     (r'snowflake|christmas|ornament|bauble|star\b', 'ready',
      'زينة كروشيه', 'زينة كروشيه صغيرة'),
     (r'mobile|garland|bunting|hanging decoration', 'ready',
      'معلقة ديكور كروشيه', 'معلقة ديكور كروشيه'),
-    (r'curtain|valance|gardine', 'ready',
+    (r'curtains?|valance', 'ready',
      'ستارة كروشيه', 'ستارة كروشيه'),
-    (r'bookmark|lesezeichen', 'ready',
+    (r'bookmarks?', 'ready',
      'علامة كتاب كروشيه', 'علامة كتاب كروشيه'),
     (r'key\s*(chain|ring|fob)|keychain', 'ready',
      'ميدالية مفاتيح كروشيه', 'ميدالية مفاتيح كروشيه'),
@@ -192,7 +200,7 @@ RULES = [
      'إكسسوار كروشيه', 'إكسسوار كروشيه'),
     (r'mandala|dreamcatcher', 'ready',
      'ماندالا كروشيه', 'ماندالا كروشيه دائرية'),
-    (r'placemat|table mat|napkin ring', 'ready',
+    (r'placemats?|table mat|napkin ring', 'ready',
      'مفارش سفرة كروشيه', 'مفارش سفرة كروشيه'),
     (r'headband|scrunchie|hair (clip|band|tie)', 'ready',
      'إكسسوار شعر كروشيه', 'إكسسوار شعر كروشيه'),
@@ -236,12 +244,32 @@ DETAILS = [
 ]
 
 # كلمات بتدل إن الصورة مش صورة منتج (شعارات، رسومات بيانات، خرائط...)
-SKIP_TEXT = re.compile(r'exhibit|close-?ups?|museum display|on display|vitrine|shop window|storefront', re.I)
+# مستندات ومطبوعات ولوحات وصور مش منتجات: بترفض على طول.
+DOC_RE = re.compile(
+    r"annual\s+report|report\s+of\s+the|harper'?s|weekly\s+journal|newspaper|gazette|"
+    r"engraving|lithograph|etching|woodcut|mezzotint|aquatint|linocut|"
+    r"postcard|carte\s+de\s+visite|daguerreotype|ambrotype|tintype|portrait|"
+    r"manuscript|frontispiece|title\s+page|book\s+cover|book\s+plate|scanned|"
+    r"exhibit|on\s+display|museum\s+display|vitrine|showroom|shop\s+interior|"
+    r"logo\b|coat\s+of\s+arms|flag\b|map\b|banknote|stamp\b|poster|infographic|"
+    r"accession|\(\s*am\s+[\d.-]+\s*\)|\bam\s+\d{3,}|"
+    r"\bvol\.?\s*\d|\bno\.?\s*\d|\bpage\s*\d|\bplate\s*\d|\bfig\.?\s*\d|"
+    r"illustrated\s+london|dictionary|encyclopa?edia|"
+    r"shop\s+and\s+studio|front\s+counter|craft\s+table|yarn\s+shop|wool\s+shop|yarn\s+store|"
+    r"close-?ups?|grave\b|tomb|statue|plaque|graffiti|screenshot|icon\b|coin\b|"
+    r"cover\s+of\s+the\s+book|scan\s+of|drawing\s+of\s+a\s+hand", re.I)
 
-SKIP_TITLE = re.compile(
-    r'logo|icon\b|coat of arms|flag\b|map\b|diagram of the|screenshot|poster|banner|infographic|'
-    r'stamp\b|banknote|coin\b|portrait of|grave|tomb|plaque|sign\b|graffiti|statue|'
-    r'cover of the book|title page|scan of|pdf|svg|drawing of a hand|hook\b(?!\w)', re.I)
+# كلمات لو ظهرت في العنوان بتغيّر نوع الحاجة (جراب مش سنارة، تعليمة مش منتج...)
+MODIFIER_RE = re.compile(
+    r"\bcase\b|\bcover\b|\bholder\b|\bpouch\b|\broll\b|\bwallet\b|"
+    r"decoration|decoración|facade|façade|street|building|garden|tree\b|fence|"
+    r"how\s+to|tutorial|step[-\s]?by[-\s]?step|instructions|lesson|guide|video|"
+    r"\bwork\s+in\s+progress|\bwip\b|\bsample\b|\bswatch\b|\bdemo\b", re.I)
+
+# الاستثناء الوحيد للمستندات: باترون مرسوم أو صفحة باترون من كتاب.
+PATTERN_IMG_RE = re.compile(
+    r"chart|diagram|schematic|symbol\s*chart|pattern\s*sheet|pattern\s*page|pattern\s*book|"
+    r"encyclopa?edia\s+of\s+needlework|filet\s+crochet\s+(chart|pattern)", re.I)
 
 OK_MIME = ('image/jpeg', 'image/png', 'image/webp', 'image/gif')
 
@@ -303,21 +331,40 @@ def pick_detail(title, body=''):
     return out
 
 
-def classify(text, title=''):
-    """يرجّع (قسم, اسم, وصف) أو None. قسم الباترونات لازم يبان في العنوان نفسه."""
-    low = text.lower()
-    title_low = (title or '').lower()
+def classify(title):
+    """يرجّع (قسم, اسم, وصف) أو None. الاسم لازم يبان في عنوان الملف نفسه.
+
+    مفيش تخمين من التصنيفات ولا من وصف تلقائي: لو عنوان الملف مش مسمّي نوع
+    المنتج، الملف بيترفض خالص.
+    """
+    if not title:
+        return None
+    # الباترون المرسوم: الاستثناء الوحيد للمستندات
+    if PATTERN_IMG_RE.search(title):
+        return ('patterns', 'باترون كروشيه برسم بياني',
+                'صفحة باترون كروشيه مرسومة بالرموز.')
+    if DOC_RE.search(title) or MODIFIER_RE.search(title):
+        return None
+    low = title.lower()
+    # نختار النوع اللي كلمته ظهرت الأول في العنوان (الحاجة الأساسية مش التفصيل)
+    best = None
     for pattern, cat, name, desc in RULES:
-        if cat == 'patterns' and not (title_low and re.search(pattern, title_low)):
+        if cat == 'patterns':
             continue
-        if re.search(pattern, low):
-            details = pick_detail(title_low or low, low if title_low else '')[:1]
-            detail_ar = ''
-            if details:
-                masc, fem = details[0]
-                detail_ar = fem if gender(name) == 'f' else masc
-            full_name = name if (not detail_ar or detail_ar in name) else name + ' ' + detail_ar
-            return cat, full_name, desc + '.'
+        m = re.search(pattern, low)
+        if not m:
+            continue
+        if best is None or m.start() < best[0]:
+            best = (m.start(), cat, name, desc)
+    if best:
+        _, cat, name, desc = best
+        details = pick_detail(low, '')[:1]
+        detail_ar = ''
+        if details:
+            masc, fem = details[0]
+            detail_ar = fem if gender(name) == 'f' else masc
+        full_name = name if (not detail_ar or detail_ar in name) else name + ' ' + detail_ar
+        return cat, full_name, desc + '.'
     return None
 
 
@@ -412,16 +459,13 @@ def commons_item(raw):
     if not lic_name:
         return None
     title = raw['title'].replace('File:', '')
-    if SKIP_TITLE.search(title):
+    base = re.sub(r'\.[a-z]{3,4}$', '', title, flags=re.I)
+    # الملف لازم يكون عن كروشيه (عنوان أو تصنيف)، وإلا مش بتاعنا
+    hay = ' '.join([base, ' '.join(raw.get('cats', []))]).lower()
+    if not re.search(r'crochet|häkel|szyde[łl]|uncinett|ganchillo|crochê|horgol|virk|hækl|hekl|'
+                     r'\byarn\b|\bwool\b|skein|amigurumi|granny square', hay):
         return None
-    descr = get('ImageDescription')
-    if SKIP_TEXT.search(title) or SKIP_TEXT.search(descr):
-        return None
-    text = ' '.join([title, descr, get('ObjectName'), ' '.join(raw.get('cats', []))])
-    if 'crochet' not in text.lower() and not re.search(
-            r'häkel|szyde[łl]|uncinett|ganchillo|crochê|horgol|virk|hækl|hekl|crochet', text.lower()):
-        return None
-    got = classify(text, title)
+    got = classify(base)
     if not got:
         return None
     cat, name, desc = got
@@ -452,18 +496,23 @@ def openverse_search(term, limit=40):
     return data.get('results', [])[:limit]
 
 
+OV_LIC = {'by': 'CC BY', 'by-sa': 'CC BY-SA', 'cc0': 'CC0', 'pdm': 'Public domain',
+          'pdm-owner': 'Public domain'}
+
+
 def openverse_item(raw):
-    lic = clean_licence(raw.get('license', ''))
-    if not lic:
-        return None
+    code = (raw.get('license') or '').lower()
+    if code not in OV_LIC:
+        return None          # NC و ND مش مسموحين
+    lic = OV_LIC[code]
     title = raw.get('title') or ''
-    if not title or SKIP_TITLE.search(title):
+    if not title:
         return None
     tags = ' '.join(t.get('name', '') for t in (raw.get('tags') or []))
-    text = ' '.join([title, tags])
-    if 'crochet' not in text.lower() and not re.search(r'amigurumi|granny square|häkel|ganchillo|crochê', text.lower()):
+    hay = (title + ' ' + tags).lower()
+    if not re.search(r'crochet|amigurumi|granny square|häkel|ganchillo|crochê', hay):
         return None
-    got = classify(text, title)
+    got = classify(title)
     if not got:
         return None
     cat, name, desc = got
@@ -472,10 +521,10 @@ def openverse_item(raw):
         return None
     if 'staticflickr.com' in url and url.endswith('_m.jpg'):
         url = url[:-6] + '_b.jpg'
-    if lic.lower() == 'cc0':
-        lic_name = 'CC0 ' + (raw.get('license_version') or '1.0')
+    if lic in ('CC0', 'Public domain'):
+        lic_name = lic + ' ' + (raw.get('license_version') or '1.0')
     else:
-        lic_name = 'CC %s %s' % (lic.upper(), raw.get('license_version') or '')
+        lic_name = '%s %s' % (lic, raw.get('license_version') or '')
         lic_name = re.sub(r'\s+', ' ', lic_name).strip()
     return {
         'id': 'o-' + hashlib.sha1(str(raw.get('id')).encode()).hexdigest()[:10],
@@ -512,16 +561,16 @@ def as_pattern_item(item):
 # ------------------------------------------------------------- التجميع
 TERMS_BY_CAT = {
     'tools': ['crochet hook', 'crochet hooks', 'yarn skein', 'wool yarn', 'crochet yarn',
-              'stitch markers', 'crochet thread', 'Häkelnadel', 'crochet accessories', 'yarn ball',
+              'stitch markers', 'crochet thread', 'crochet accessories', 'yarn ball',
               'crochet hook set', 'bamboo crochet hook', 'steel crochet hook', 'cotton yarn',
-              'wool skein', 'yarn shop', 'crochet cotton', 'tunisian crochet hook',
-              'crochet hook case', 'knitting needles', 'measuring tape sewing', 'yarn winder',
+              'wool skein', 'crochet cotton', 'tunisian crochet hook',
+              'knitting needles', 'measuring tape sewing', 'yarn winder',
               'crochet scissors', 'safety pins sewing', 'wool balls', 'skeins of wool',
-              'crochet tools', 'gauge ruler', 'stitch counter', 'yarn cone', 'mercerized cotton',
-              'crochet hook collection', 'uncinetto', 'ganchillo', 'szydełko',
-              'wool', 'yarn', 'crochet supplies', 'knitting yarn', 'yarn store', 'crochet needle',
+              'crochet tools', 'gauge ruler', 'stitch counter', 'mercerized cotton',
+              'wool', 'yarn', 'crochet supplies', 'knitting yarn', 'crochet needle',
               'yarn skeins', 'crochet kit', 'yarn bobbins', 'crochet hook sizes', 'tapestry needle',
-              'crochet hook holder', 'wool shop', 'acrylic yarn', 'crochet pattern hook'],
+              'acrylic yarn', 'yarn stash', 'skein of wool', 'balls of yarn', 'yarn bowl',
+              'blocking mats', 'pom pom maker', 'row counter', 'darning needle', 'crochet hooks set'],
     'ready': ['crochet doily', 'crochet blanket', 'amigurumi', 'granny square blanket', 'crochet hat',
               'crochet bag', 'crochet toy', 'crochet coaster', 'crochet basket', 'crochet scarf',
               'crochet shawl', 'crochet cushion', 'crochet flower', 'crochet baby booties',
@@ -651,11 +700,63 @@ def harvest(cats, per_cat_limit, budget, pool_path=None):
     return out
 
 
+def revalidate(shop):
+    """يعيد فحص كل العناصر الموجودة بالفلتر الجديد ويشيل اللي مش مطابق."""
+    prods = shop.get('products', [])
+    titles = [p['src_key'].split(':', 1)[1] for p in prods
+              if str(p.get('src_key', '')).startswith('commons:')]
+    meta = {}
+    for i in range(0, len(titles), 40):
+        d = http_json(COMMONS, {'action': 'query', 'titles': '|'.join(titles[i:i + 40]),
+                                'prop': 'imageinfo|categories',
+                                'iiprop': 'url|extmetadata|size|mime', 'iiurlwidth': '800',
+                                'cllimit': 'max'}, min_gap=1.0)
+        for pid, page in d.get('query', {}).get('pages', {}).items():
+            ii = page.get('imageinfo')
+            if ii:
+                meta[page['title']] = {'title': page['title'], 'info': ii[0],
+                                       'cats': [c['title'] for c in page.get('categories', [])]}
+    kept, dropped = [], 0
+    for p in prods:
+        key = str(p.get('src_key', ''))
+        if not key.startswith('commons:'):
+            dropped += 1          # مش بنقدر نتحقق من مصدر تاني أوفلاين
+            continue
+        raw = meta.get(key.split(':', 1)[1])
+        item = commons_item(raw) if raw else None
+        if not item:
+            dropped += 1
+            continue
+        p.update({'category': item['category'], 'name': item['name'],
+                  'description': item['description'], 'kind': item['kind'],
+                  'image': item['image'], 'licence': item['licence'],
+                  'licence_url': item['licence_url'], 'author': item['author'],
+                  'source_url': item['source_url']})
+        kept.append(p)
+    used = set()
+    for p in kept:
+        if (p['category'], p['name']) in used:
+            n = 2
+            while (p['category'], '%s (%s)' % (p['name'], ar_num(n))) in used:
+                n += 1
+            p['name'] = '%s (%s)' % (p['name'], ar_num(n))
+        used.add((p['category'], p['name']))
+    shop['products'] = kept
+    save_shop(shop)
+    counts = {}
+    for p in kept:
+        counts[p['category']] = counts.get(p['category'], 0) + 1
+    print('revalidate: kept %d, dropped %d, %s' % (len(kept), dropped, json.dumps(counts, ensure_ascii=False)),
+          flush=True)
+    return counts
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--fill', type=int, default=0, help='خلي كل قسم يوصل للعدد ده')
     ap.add_argument('--daily', type=int, default=0, help='أضف لحد العدد ده عنصر جديد لكل قسم')
     ap.add_argument('--report', action='store_true')
+    ap.add_argument('--revalidate', action='store_true', help='أعد فحص العناصر الموجودة بالفلتر الجديد')
     ap.add_argument('--from-pool')
     args = ap.parse_args()
 
@@ -672,6 +773,10 @@ def main():
     counts = {}
     for p in shop.get('products', []):
         counts[p.get('category')] = counts.get(p.get('category'), 0) + 1
+    if args.revalidate:
+        counts = revalidate(shop)
+        if not (args.fill or args.daily):
+            return 0
     if args.report:
         print(json.dumps(counts, ensure_ascii=False))
         return 0
