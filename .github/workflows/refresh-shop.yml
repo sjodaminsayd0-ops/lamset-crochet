@@ -35,6 +35,9 @@ jobs:
         with:
           python-version: '3.12'
 
+      - name: إعادة فحص كل العناصر الموجودة بالفلتر المتشدّد
+        run: python3 scripts/source_catalog.py --revalidate
+
       - name: جلب صور جديدة بتراخيص حرة وإضافتها للمتجر
         run: |
           set -e
