@@ -1,8 +1,8 @@
-import pathlib, html, json
+import pathlib, html, json, urllib.parse
 OUT = pathlib.Path('.')
 NAV = [("index.html","الرئيسية"),("start.html","ابدئي من هنا"),("stitches.html","الغرز الأساسية"),
        ("stitch-library.html","غرز الكروشيه"),("projects.html","مشاريع صغيرة"),("mistakes.html","أخطاء شائعة"),
-       ("gallery.html","معرض شغلكم"),("credits.html","المصادر")]
+       ("gallery.html","معرض شغلكم"),("shop.html","المتجر"),("credits.html","المصادر")]
 TITLES = {
  "index.html": ("لمسة كروشيه | تعلّمي الكروشيه من الصفر", "قناة لمسة كروشيه على يوتيوب، وموقع تعليمي عربي للكروشيه: أحدث الفيديوهات، الغرز الأساسية بخطوات مصورة، مشاريع صغيرة، وأخطاء شائعة."),
  "start.html": ("ابدئي من هنا | الأدوات والإمساك بالسنارة", "كل اللي تحتاجيه للبداية: السنارة والخيط والمقص، وإزاي تمسكي السنارة والخيط، وأول عقدة."),
@@ -12,6 +12,7 @@ TITLES = {
  "credits.html": ("المصادر وحقوق الصور | لمسة كروشيه", "مصادر الصور وتراخيصها."),
  "stitch-library.html": ("غرز الكروشيه | لمسة كروشيه", "مكتبة غرز الكروشيه بالعربي والإنجليزي، من الأسهل للأصعب، بخطوات مصوّرة وصور حقيقية."),
  "gallery.html": ("معرض شغلكم | لمسة كروشيه", "معرض لأعمال الكروشيه، وطريقة إرسال شغلك للمشاركة."),
+ "shop.html": ("المتجر | لمسة كروشيه", "أدوات كروشيه وشغل جاهز وباترونات. الطلب على واتساب، من غير دفع أونلاين."),
 }
 
 VIDEO_START='<!--VIDEOS:START-->'
@@ -102,6 +103,67 @@ def stitch_block(stitches):
         out.append('</div>')
     return '\n'.join(out)
 
+SHOP_START='<!--SHOP:START-->'
+SHOP_END='<!--SHOP:END-->'
+def load_shop():
+    f=pathlib.Path('shop.json')
+    if not f.exists(): return {}
+    try: return json.loads(f.read_text(encoding='utf-8'))
+    except Exception: return {}
+def wa_link(shop, text):
+    num=str(shop.get('whatsapp','')).strip()
+    return f"https://wa.me/{num}?text={urllib.parse.quote(text, safe='')}"
+def money(shop, price):
+    if isinstance(price,(int,float)):
+        return f"{ar_num(int(price))} {shop.get('currency','')}".strip()
+    return str(price or '').strip()
+def product_card(shop, p):
+    name=html.escape(p.get('name',''))
+    desc=html.escape(p.get('description',''))
+    href=html.escape(wa_link(shop, shop.get('order_message','{name}').format(name=p.get('name',''))))
+    img=p.get('image')
+    if img:
+        shot=f'<div class="shot"><img src="{html.escape(img)}" alt="{name}" loading="lazy"></div>'
+    else:
+        shot='<div class="shot placeholder" aria-hidden="true">✿</div>'
+    price=money(shop, p.get('price'))
+    price_html=(f'<p class="price">السعر: {html.escape(price)}</p>' if price
+                else '<p class="price">السعر على واتساب</p>')
+    available=p.get('available',True)
+    flag='' if available else '<p class="flag">مش متاح دلوقتي</p>'
+    cls='product' if available else 'product out'
+    return (f'<article class="{cls}">{shot}'
+            f'<div class="body"><h3>{name}</h3>{flag}'
+            f'<p class="desc">{desc}</p>{price_html}'
+            f'<a class="cta wa" href="{href}" rel="noopener">اطلب على واتساب</a>'
+            '</div></article>')
+def shop_block(shop):
+    cats=shop.get('categories') or []
+    prods=shop.get('products') or []
+    if not cats:
+        return '<p>المتجر بيتجهز، وكل حاجة هتظهر هنا أول ما تبقى جاهزة.</p>'
+    out=[]
+    for c in cats:
+        cid=html.escape(c.get('id','')); cname=html.escape(c.get('name',''))
+        items=[p for p in prods if p.get('category')==c.get('id')]
+        out.append(f'<section class="shop-section" id="{cid}">')
+        out.append(f'<h2>{cname}</h2>')
+        if c.get('lede'):
+            out.append(f'<p class="lede">{html.escape(c["lede"])}</p>')
+        if items:
+            out.append('<div class="shop-grid">')
+            out.extend(product_card(shop, p) for p in items)
+            out.append('</div>')
+        else:
+            ask=html.escape(wa_link(shop, shop.get('ask_message','{category}').format(category=c.get('name',''))))
+            out.append('<div class="shop-empty">'
+                       f'<p><strong>لسه مفيش حاجة معروضة في {cname}.</strong></p>'
+                       + (f'<p>{html.escape(c["empty"])}</p>' if c.get('empty') else '')
+                       + f'<p><a class="cta wa" href="{ask}" rel="noopener">كلميني على واتساب</a></p>'
+                       '</div>')
+        out.append('</section>')
+    return '\n'.join(out)
+
 def nav(cur):
     li=[]
     for href,label in NAV:
@@ -147,8 +209,14 @@ FOOT = """  </div>
 </html>
 """
 videos = load_videos()
+shop = load_shop()
+wa = str(shop.get('whatsapp','')).strip()
+FOOT = FOOT.replace('https://wa.me/201149222921', f'https://wa.me/{wa}') if wa else FOOT
 for href,_ in NAV:
     body = pathlib.Path('parts/'+href).read_text(encoding='utf-8')
+    if href=='shop.html' and SHOP_START in body:
+        a=body.index(SHOP_START)+len(SHOP_START); b=body.index(SHOP_END)
+        body = body[:a] + '\n' + shop_block(shop) + '\n' + body[b:]
     if href=='gallery.html' and GALLERY_START in body:
         a=body.index(GALLERY_START)+len(GALLERY_START); b=body.index(GALLERY_END)
         body = body[:a] + '\n' + gallery_block(load_json('gallery.json','items',[])) + '\n' + body[b:]
