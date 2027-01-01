@@ -120,10 +120,12 @@ def money(shop, price):
 def product_card(shop, p):
     name=html.escape(p.get('name',''))
     desc=html.escape(p.get('description',''))
+    label='<p class="stock-note">صورة توضيحية — بنجيبها بالطلب</p>'
     href=html.escape(wa_link(shop, shop.get('order_message','{name}').format(name=p.get('name',''))))
     img=p.get('image')
     if img:
-        shot=f'<div class="shot"><img src="{html.escape(img)}" alt="{name}" loading="lazy"></div>'
+        shot=(f'<div class="shot"><img src="{html.escape(img)}" alt="{name}" loading="lazy" '
+              f'referrerpolicy="no-referrer"></div>')
     else:
         shot='<div class="shot placeholder" aria-hidden="true">✿</div>'
     price=money(shop, p.get('price'))
@@ -133,7 +135,7 @@ def product_card(shop, p):
     flag='' if available else '<p class="flag">مش متاح دلوقتي</p>'
     cls='product' if available else 'product out'
     return (f'<article class="{cls}">{shot}'
-            f'<div class="body"><h3>{name}</h3>{flag}'
+            f'<div class="body"><h3>{name}</h3>{label}{flag}'
             f'<p class="desc">{desc}</p>{price_html}'
             f'<a class="cta wa" href="{href}" rel="noopener">اطلب على واتساب</a>'
             '</div></article>')
@@ -150,6 +152,8 @@ def shop_block(shop):
         out.append(f'<h2>{cname}</h2>')
         if c.get('lede'):
             out.append(f'<p class="lede">{html.escape(c["lede"])}</p>')
+        if c.get('note'):
+            out.append(f'<p class="note">{html.escape(c["note"])}</p>')
         if items:
             out.append('<div class="shop-grid">')
             out.extend(product_card(shop, p) for p in items)
@@ -163,6 +167,29 @@ def shop_block(shop):
                        '</div>')
         out.append('</section>')
     return '\n'.join(out)
+
+CRED_START='<!--SHOP-CREDITS:START-->'
+CRED_END='<!--SHOP-CREDITS:END-->'
+def shop_credits_block(shop):
+    prods=shop.get('products') or []
+    if not prods:
+        return '<p>لسه مفيش صور في المتجر.</p>'
+    rows=[]
+    for p in prods:
+        name=html.escape(p.get('name',''))
+        author=html.escape(p.get('author','') or 'غير معروف')
+        lic=html.escape(p.get('licence',''))
+        lic_url=p.get('licence_url') or ''
+        src=p.get('source_url') or ''
+        lic_html=(f'<a href="{html.escape(lic_url)}" rel="nofollow">{lic}</a>' if lic_url else lic)
+        src_html=(f'<a href="{html.escape(src)}" rel="nofollow">{html.escape(p.get("source","المصدر"))}</a>'
+                  if src else html.escape(p.get('source','')))
+        rows.append(f'<tr><td>{name}</td><td>{author}</td><td>{lic_html}</td><td>{src_html}</td></tr>')
+    return ('<p class="meta">كل صورة في المتجر بترخيص بيسمح بالاستخدام التجاري وإعادة النشر، '
+            'والمؤلف والمصدر مذكورين مع كل صورة.</p>'
+            '<div class="table-wrap"><table class="credits-table">'
+            '<thead><tr><th>العنصر</th><th>المؤلف</th><th>الترخيص</th><th>المصدر</th></tr></thead>'
+            '<tbody>' + ''.join(rows) + '</tbody></table></div>')
 
 def nav(cur):
     li=[]
@@ -217,6 +244,9 @@ for href,_ in NAV:
     if href=='shop.html' and SHOP_START in body:
         a=body.index(SHOP_START)+len(SHOP_START); b=body.index(SHOP_END)
         body = body[:a] + '\n' + shop_block(shop) + '\n' + body[b:]
+    if href=='credits.html' and CRED_START in body:
+        a=body.index(CRED_START)+len(CRED_START); b2=body.index(CRED_END)
+        body = body[:a] + '\n' + shop_credits_block(shop) + '\n' + body[b2:]
     if href=='gallery.html' and GALLERY_START in body:
         a=body.index(GALLERY_START)+len(GALLERY_START); b=body.index(GALLERY_END)
         body = body[:a] + '\n' + gallery_block(load_json('gallery.json','items',[])) + '\n' + body[b:]

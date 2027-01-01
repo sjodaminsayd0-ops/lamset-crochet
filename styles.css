@@ -131,3 +131,14 @@ ul.plain li{margin:.35rem 0}
 .shop-empty{background:var(--soft);border:1px dashed var(--line);border-radius:var(--radius);padding:1.2rem 1.3rem;margin:1.1rem 0}
 .shop-empty p{margin:.35rem 0}
 .shop-empty .cta{margin-top:.7rem}
+
+/* ---- المتجر: ملاحظة الصورة التوضيحية + جدول المصادر ---- */
+.product .stock-note{margin:.15rem 0 0;font-size:.78rem;color:var(--muted);background:var(--soft);
+  border:1px solid var(--line);border-radius:999px;padding:.1rem .6rem;width:max-content;line-height:1.6}
+.shop-section .note{background:var(--soft);border:1px solid var(--line);border-radius:var(--radius);
+  padding:.7rem .9rem;font-size:.92rem;line-height:1.8;color:var(--ink);margin:.6rem 0 1rem}
+.table-wrap{overflow-x:auto;margin:1rem 0}
+.credits-table{border-collapse:collapse;width:100%;font-size:.9rem;min-width:34rem}
+.credits-table th,.credits-table td{border:1px solid var(--line);padding:.45rem .6rem;text-align:right;
+  vertical-align:top}
+.credits-table th{background:var(--soft);font-weight:700}
