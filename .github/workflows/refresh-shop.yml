@@ -1,0 +1,63 @@
+name: تحديث صور المتجر
+
+on:
+  # الجدول اليومي متعطّل لحد ما المرحلة التانية تتراجع لايف.
+  # لما تتأكد، شيل علامة التعليق عن السطرين دول وبس.
+  # schedule:
+  #   - cron: '25 2 * * *'
+  workflow_dispatch:
+    inputs:
+      fill:
+        description: 'عبّي كل قسم لحد العدد ده (0 = من غير تعبئة)'
+        required: false
+        default: '0'
+      daily:
+        description: 'عدد العناصر الجديدة لكل قسم في التشغيل ده'
+        required: false
+        default: '2'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: refresh-shop
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - name: سحب الكود
+        uses: actions/checkout@v4
+
+      - name: تجهيز بايثون
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: جلب صور جديدة بتراخيص حرة وإضافتها للمتجر
+        run: |
+          set -e
+          FILL="${{ github.event.inputs.fill || '0' }}"
+          DAILY="${{ github.event.inputs.daily || '2' }}"
+          if [ "$FILL" != "0" ]; then
+            python3 scripts/source_catalog.py --fill "$FILL"
+          fi
+          if [ "$DAILY" != "0" ]; then
+            python3 scripts/source_catalog.py --daily "$DAILY"
+          fi
+
+      - name: إعادة بناء الصفحات
+        run: python3 build.py
+
+      - name: حفظ التغييرات
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "مفيش تغيير في المتجر."
+          else
+            git commit -m "تحديث صور المتجر بصور جديدة بتراخيص حرة"
+            git push
+          fi
