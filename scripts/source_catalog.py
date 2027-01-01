@@ -246,6 +246,14 @@ SKIP_TITLE = re.compile(
 OK_MIME = ('image/jpeg', 'image/png', 'image/webp', 'image/gif')
 
 
+def norm_image(url):
+    """رابط صورة نضيف: من غير باراميترات تتبع، وعلى الهوست الأساسي بتاع ويكيميديا."""
+    url = (url or '').split('?')[0]
+    if url.startswith('https://thumb.wikimedia.org/'):
+        url = 'https://upload.wikimedia.org/' + url[len('https://thumb.wikimedia.org/'):]
+    return url
+
+
 def norm(text):
     return html.unescape(re.sub(r'<[^>]+>', ' ', text or '')).replace('\n', ' ')
 
@@ -418,7 +426,7 @@ def commons_item(raw):
         return None
     cat, name, desc = got
     author = tidy_author(get('Artist') or get('Credit'))
-    image = info.get('thumburl') or info.get('url')
+    image = norm_image(info.get('thumburl') or info.get('url'))
     page = info.get('descriptionurl') or ('https://commons.wikimedia.org/wiki/' + urllib.parse.quote(raw['title']))
     return {
         'id': 'w-' + hashlib.sha1(raw['title'].encode()).hexdigest()[:10],
@@ -652,6 +660,14 @@ def main():
     args = ap.parse_args()
 
     shop = load_shop()
+    changed = False
+    for p in shop.get('products', []):
+        clean = norm_image(p.get('image', ''))
+        if clean != p.get('image'):
+            p['image'] = clean
+            changed = True
+    if changed:
+        save_shop(shop)
     cats = [c['id'] for c in shop.get('categories', [])]
     counts = {}
     for p in shop.get('products', []):
