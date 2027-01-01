@@ -390,6 +390,28 @@
     "source": "https://commons.wikimedia.org/wiki/File:Crochet_Waistcoat_Stitch_(Step_4).jpg"
    },
    "added": "2026-12-31"
+  },
+  {
+   "id": "loop",
+   "ar": "غرزة الحلقة",
+   "en": "loop stitch",
+   "level": 4,
+   "uses": "ملمس وبري زي الفرو: الأميجورومي (خروف مثلاً)، السجاد، الوسائد.",
+   "steps": [
+    "اشتغلي حشو عادي، بس قبل ما تقفلي الغرزة اعقدي الخيط حوالين صباعك الشمال (أو حوالين مسطرة) وعملي حلقة بالطول اللي عايزاه.",
+    "دخّلي السنارة في الغرزة، وعُدّي الخيط من تحت الحلقة اللي على صباعك واسحبيه من خلال الغرزة.",
+    "لفّي الخيط واسحبي في الحلقتين اللي على السنارة عشان تثبتي الغرزة.",
+    "الحلقات بتطلع على ضهر الشغل. لو عايزاها على الوش، اشتغلي الغرزة بالعكس.",
+    "لو الحلقات بتتلخبط معاك، اشتغلي صف حلقات وصف حشو عادي بالتبادل."
+   ],
+   "image": {
+    "file": "img/stitches/loop.jpg",
+    "credit": "Stilfehler",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Crochet_Loop_Stitch_(Step_5).jpg"
+   },
+   "added": "2027-01-01"
   }
  ]
 }
