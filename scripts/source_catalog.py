@@ -464,8 +464,11 @@ def openverse_item(raw):
         return None
     if 'staticflickr.com' in url and url.endswith('_m.jpg'):
         url = url[:-6] + '_b.jpg'
-    lic_name = 'CC %s %s' % (lic.upper().replace('BY-SA', 'BY-SA').replace('BY', 'BY'), raw.get('license_version') or '')
-    lic_name = re.sub(r'\s+', ' ', lic_name).strip()
+    if lic.lower() == 'cc0':
+        lic_name = 'CC0 ' + (raw.get('license_version') or '1.0')
+    else:
+        lic_name = 'CC %s %s' % (lic.upper(), raw.get('license_version') or '')
+        lic_name = re.sub(r'\s+', ' ', lic_name).strip()
     return {
         'id': 'o-' + hashlib.sha1(str(raw.get('id')).encode()).hexdigest()[:10],
         'src_key': 'openverse:' + str(raw.get('id')),
@@ -507,7 +510,10 @@ TERMS_BY_CAT = {
               'crochet hook case', 'knitting needles', 'measuring tape sewing', 'yarn winder',
               'crochet scissors', 'safety pins sewing', 'wool balls', 'skeins of wool',
               'crochet tools', 'gauge ruler', 'stitch counter', 'yarn cone', 'mercerized cotton',
-              'crochet hook collection', 'uncinetto', 'ganchillo', 'szydełko'],
+              'crochet hook collection', 'uncinetto', 'ganchillo', 'szydełko',
+              'wool', 'yarn', 'crochet supplies', 'knitting yarn', 'yarn store', 'crochet needle',
+              'yarn skeins', 'crochet kit', 'yarn bobbins', 'crochet hook sizes', 'tapestry needle',
+              'crochet hook holder', 'wool shop', 'acrylic yarn', 'crochet pattern hook'],
     'ready': ['crochet doily', 'crochet blanket', 'amigurumi', 'granny square blanket', 'crochet hat',
               'crochet bag', 'crochet toy', 'crochet coaster', 'crochet basket', 'crochet scarf',
               'crochet shawl', 'crochet cushion', 'crochet flower', 'crochet baby booties',
@@ -606,11 +612,15 @@ def harvest(cats, per_cat_limit, budget, pool_path=None):
     day = date.today().toordinal()
     for cat in cats:
         terms = TERMS_BY_CAT[cat]
+        if cat == 'patterns':
+            # الباترون-لقطعة بيتولد من صور قطع جاهزة، فبنلف على كلماتها كمان
+            terms = TERMS_BY_CAT['patterns'] + TERMS_BY_CAT['ready']
         # ترتيب البداية بيتغير كل يوم عشان كل يوم يجيب من مكان مختلف
         start = day % len(terms)
         for i in range(len(terms)):
             term = terms[(start + i) % len(terms)]
-            for raw in commons_search(term, limit=60, pages=2):
+            deep = 3 if cat == 'patterns' else 2
+            for raw in commons_search(term, limit=60, pages=deep):
                 item = commons_item(raw)
                 if not item:
                     continue
